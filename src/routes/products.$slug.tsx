@@ -78,6 +78,11 @@ function ProductPage() {
           <Section id="intro" title="產品簡介">
             <Intro c={content} />
           </Section>
+          {product.category === "net" ? (
+            <Section id="supplier" title="供應商規格">
+              <SupplierSpecBlock c={content} />
+            </Section>
+          ) : null}
           <Section id="scenes" title="常見使用場景">
             <Scenes c={content} />
           </Section>
