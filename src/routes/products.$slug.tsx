@@ -352,6 +352,174 @@ function DecisionTree({ c }: { c?: ProductContent }) {
   );
 }
 
+function SupplierSpecBlock({ c }: { c?: ProductContent }) {
+  const s = c?.supplierSpec;
+  if (!s) return <ContentPlaceholder note="供應商規格資料稍後補上。" />;
+  return (
+    <div className="space-y-4">
+      {(s.brand || s.productName || s.summary) && (
+        <div className="rounded-lg border border-border bg-card p-5 text-sm">
+          {s.brand ? <Field label="品牌" value={s.brand} /> : null}
+          {s.productName ? <Field label="產品名稱" value={s.productName} /> : null}
+          {s.summary ? (
+            <p className="mt-2 text-muted-foreground">{s.summary}</p>
+          ) : null}
+        </div>
+      )}
+
+      {(s.applicableWindow || s.applicableScenes?.length || s.colors?.length) && (
+        <div className="rounded-lg border border-border bg-card p-5 text-sm space-y-3">
+          {s.applicableWindow ? <Field label="適用窗型" value={s.applicableWindow} /> : null}
+          {s.applicableScenes?.length ? <TagRow label="適用場景" items={s.applicableScenes} /> : null}
+          {s.colors?.length ? <TagRow label="顏色／表面" items={s.colors} /> : null}
+        </div>
+      )}
+
+      {s.pricing?.length ? (
+        <div className="rounded-lg border border-border bg-card p-5">
+          <h3 className="mb-3 text-sm font-semibold">定位定價</h3>
+          <SpecTable
+            headers={["款式", "定位", "價格"]}
+            rows={s.pricing.map((p) => [p.variant, p.positioning, p.price])}
+          />
+        </div>
+      ) : null}
+
+      {s.valuePoints?.length ? (
+        <div className="rounded-lg border border-border bg-card p-5">
+          <h3 className="mb-3 text-sm font-semibold">產品價值點</h3>
+          <SpecTable
+            headers={["維度", "客戶買點", "一句話打動客戶"]}
+            rows={s.valuePoints.map((v) => [v.dimension, v.buyPoint, v.pitch])}
+          />
+        </div>
+      ) : null}
+
+      {s.structureFeatures?.length ? (
+        <div className="rounded-lg border border-border bg-card p-5">
+          <h3 className="mb-3 text-sm font-semibold">結構特色</h3>
+          <ul className="space-y-1.5 text-sm">
+            {s.structureFeatures.map((f) => (
+              <li key={f} className="flex gap-2">
+                <span className="text-muted-foreground">•</span>
+                <span>{f}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
+      {s.profileSpec?.length ? (
+        <div className="rounded-lg border border-border bg-card p-5">
+          <h3 className="mb-3 text-sm font-semibold">型材參數</h3>
+          <SpecTable
+            headers={["部位", "可視面 (mm)", "厚度 (mm)"]}
+            rows={s.profileSpec.map((p) => [p.part, String(p.faceMm), String(p.thicknessMm)])}
+          />
+        </div>
+      ) : null}
+
+      {s.sizeLimit ? (
+        <div className="rounded-lg border border-border bg-card p-5 text-sm space-y-2">
+          <h3 className="text-sm font-semibold">極限尺寸</h3>
+          <Field label="最大" value={s.sizeLimit.max} />
+          <Field label="最小" value={s.sizeLimit.min} />
+        </div>
+      ) : null}
+
+      {s.netMaterials?.length ? (
+        <div className="rounded-lg border border-border bg-card p-5 text-sm">
+          <TagRow label="適配紗網" items={s.netMaterials} />
+        </div>
+      ) : null}
+
+      {s.installVariants?.length ? (
+        <div className="rounded-lg border border-border bg-card p-5">
+          <h3 className="mb-3 text-sm font-semibold">產品樣式</h3>
+          <ul className="space-y-1.5 text-sm">
+            {s.installVariants.map((v) => (
+              <li key={v} className="flex gap-2">
+                <span className="text-muted-foreground">•</span>
+                <span>{v}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
+      {s.measureNotes?.length ? (
+        <div className="rounded-lg border border-border bg-card p-5">
+          <h3 className="mb-3 text-sm font-semibold">安裝測量重點</h3>
+          <ul className="space-y-1.5 text-sm">
+            {s.measureNotes.map((m) => (
+              <li key={m} className="flex gap-2">
+                <span className="text-muted-foreground">•</span>
+                <span>{m}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
+      {s.orderTemplate?.length ? (
+        <div className="rounded-lg border border-border bg-card p-5">
+          <h3 className="mb-3 text-sm font-semibold">下單模板</h3>
+          <SpecTable
+            headers={["欄位", "預設／範例"]}
+            rows={s.orderTemplate.map((o) => [o.field, o.value ?? "—"])}
+          />
+        </div>
+      ) : null}
+
+      {s.troubleshooting?.length ? (
+        <div className="rounded-lg border border-border bg-card p-5">
+          <h3 className="mb-3 text-sm font-semibold">常見異常處理</h3>
+          <SpecTable
+            headers={["異常項目", "原因", "處理方法"]}
+            rows={s.troubleshooting.map((t) => [t.issue, t.cause, t.fix])}
+          />
+        </div>
+      ) : null}
+
+      {s.customizable ? (
+        <div className="rounded-lg border border-border bg-card p-5 text-sm space-y-2">
+          <Field label="可改制" value={s.customizable.canModify ? "可" : "否"} />
+          <Field label="可改色" value={s.customizable.canRecolor ? "可" : "否"} />
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function SpecTable({ headers, rows }: { headers: string[]; rows: string[][] }) {
+  return (
+    <div className="overflow-x-auto">
+      <table className="w-full border-collapse text-sm">
+        <thead>
+          <tr className="border-b border-border">
+            {headers.map((h) => (
+              <th key={h} className="px-2 py-2 text-left text-xs font-semibold text-muted-foreground">
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr key={i} className="border-b border-border/50 last:border-0">
+              {r.map((cell, j) => (
+                <td key={j} className="px-2 py-2 align-top">
+                  {cell}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 function BulletList({ items, note }: { items?: string[]; note: string }) {
   if (!items?.length) return <ContentPlaceholder note={note} />;
   return (
