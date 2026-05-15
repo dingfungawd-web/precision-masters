@@ -97,6 +97,11 @@ function ProductPage() {
           <Section id="frame" title="鋁通框架介入時機">
             <FrameBlock c={content} />
           </Section>
+          {product.category === "net" ? (
+            <Section id="decision" title="決策樹／流程圖">
+              <DecisionTree c={content} />
+            </Section>
+          ) : null}
           <Section id="mnemonic" title="口訣口令">
             <ContentPlaceholder note="口訣稍後一齊諗，現階段留空。" />
           </Section>
