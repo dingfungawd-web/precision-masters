@@ -1,6 +1,6 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { PageShell, ContentPlaceholder } from "@/components/page-shell";
-import { getProduct, products } from "@/lib/products";
+import { getProduct, products, type ProductCategory } from "@/lib/products";
 import { getProductContent, type ProductContent } from "@/lib/product-content";
 
 export const Route = createFileRoute("/products/$slug")({
