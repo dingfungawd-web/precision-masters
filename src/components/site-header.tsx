@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Ruler } from "lucide-react";
 
-const navItems = [
+const navItems: { to: string; label: string; exact?: boolean }[] = [
   { to: "/", label: "首頁", exact: true },
   { to: "/products", label: "產品分頁" },
   { to: "/obstacles", label: "阻礙物圖鑑" },
@@ -9,7 +9,7 @@ const navItems = [
   { to: "/checklist", label: "度尺 Checklist" },
   { to: "/cases", label: "錯誤案例庫" },
   { to: "/assessment", label: "考核中心" },
-] as const;
+];
 
 export function SiteHeader() {
   return (
