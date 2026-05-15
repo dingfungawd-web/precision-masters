@@ -2,6 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/page-shell";
 import { products, type ProductCategory } from "@/lib/products";
 
+
+
 export const Route = createFileRoute("/products/")({
   head: () => ({
     meta: [
