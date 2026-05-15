@@ -42,6 +42,7 @@ const sections = [
   { id: "measure", title: "度尺重點" },
   { id: "net", title: "蚊網/貓網配搭" },
   { id: "frame", title: "鋁通框架介入時機" },
+  { id: "decision", title: "決策樹／流程圖", netOnly: true },
   { id: "mnemonic", title: "口訣口令" },
   { id: "videos", title: "示範影片" },
   { id: "pitfalls", title: "常見伏位" },
