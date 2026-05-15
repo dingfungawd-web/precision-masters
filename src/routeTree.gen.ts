@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ObstaclesRouteImport } from './routes/obstacles'
+import { Route as NetsRouteImport } from './routes/nets'
 import { Route as FrameRouteImport } from './routes/frame'
 import { Route as ChecklistRouteImport } from './routes/checklist'
 import { Route as CasesRouteImport } from './routes/cases'
@@ -21,6 +22,11 @@ import { Route as ProductsSlugRouteImport } from './routes/products.$slug'
 const ObstaclesRoute = ObstaclesRouteImport.update({
   id: '/obstacles',
   path: '/obstacles',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NetsRoute = NetsRouteImport.update({
+  id: '/nets',
+  path: '/nets',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FrameRoute = FrameRouteImport.update({
@@ -65,6 +71,7 @@ export interface FileRoutesByFullPath {
   '/cases': typeof CasesRoute
   '/checklist': typeof ChecklistRoute
   '/frame': typeof FrameRoute
+  '/nets': typeof NetsRoute
   '/obstacles': typeof ObstaclesRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/products/': typeof ProductsIndexRoute
@@ -75,6 +82,7 @@ export interface FileRoutesByTo {
   '/cases': typeof CasesRoute
   '/checklist': typeof ChecklistRoute
   '/frame': typeof FrameRoute
+  '/nets': typeof NetsRoute
   '/obstacles': typeof ObstaclesRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/products': typeof ProductsIndexRoute
@@ -86,6 +94,7 @@ export interface FileRoutesById {
   '/cases': typeof CasesRoute
   '/checklist': typeof ChecklistRoute
   '/frame': typeof FrameRoute
+  '/nets': typeof NetsRoute
   '/obstacles': typeof ObstaclesRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/products/': typeof ProductsIndexRoute
@@ -98,6 +107,7 @@ export interface FileRouteTypes {
     | '/cases'
     | '/checklist'
     | '/frame'
+    | '/nets'
     | '/obstacles'
     | '/products/$slug'
     | '/products/'
@@ -108,6 +118,7 @@ export interface FileRouteTypes {
     | '/cases'
     | '/checklist'
     | '/frame'
+    | '/nets'
     | '/obstacles'
     | '/products/$slug'
     | '/products'
@@ -118,6 +129,7 @@ export interface FileRouteTypes {
     | '/cases'
     | '/checklist'
     | '/frame'
+    | '/nets'
     | '/obstacles'
     | '/products/$slug'
     | '/products/'
@@ -129,6 +141,7 @@ export interface RootRouteChildren {
   CasesRoute: typeof CasesRoute
   ChecklistRoute: typeof ChecklistRoute
   FrameRoute: typeof FrameRoute
+  NetsRoute: typeof NetsRoute
   ObstaclesRoute: typeof ObstaclesRoute
   ProductsSlugRoute: typeof ProductsSlugRoute
   ProductsIndexRoute: typeof ProductsIndexRoute
@@ -141,6 +154,13 @@ declare module '@tanstack/react-router' {
       path: '/obstacles'
       fullPath: '/obstacles'
       preLoaderRoute: typeof ObstaclesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nets': {
+      id: '/nets'
+      path: '/nets'
+      fullPath: '/nets'
+      preLoaderRoute: typeof NetsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/frame': {
@@ -201,6 +221,7 @@ const rootRouteChildren: RootRouteChildren = {
   CasesRoute: CasesRoute,
   ChecklistRoute: ChecklistRoute,
   FrameRoute: FrameRoute,
+  NetsRoute: NetsRoute,
   ObstaclesRoute: ObstaclesRoute,
   ProductsSlugRoute: ProductsSlugRoute,
   ProductsIndexRoute: ProductsIndexRoute,
