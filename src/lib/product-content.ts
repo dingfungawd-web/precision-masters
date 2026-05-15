@@ -26,6 +26,13 @@ export interface ProductContent {
   netPairing?: string[]; // 蚊網/貓網配搭重點
   frameTrigger?: string[]; // 鋁通框架介入時機
   pitfalls?: string[]; // 常見伏位
+  decisionTree?: DecisionNode[]; // 決策樹／流程圖（多用於蚊網貓網選型）
+}
+
+export interface DecisionNode {
+  question: string; // 該節點要問的問題
+  options: { answer: string; next?: string; result?: string }[]; // 答案 → 下一節點 id 或最終結果
+  id: string; // 節點 id（供 next 指向）
 }
 
 export const productContent: Record<string, ProductContent> = {
