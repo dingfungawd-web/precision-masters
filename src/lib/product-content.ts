@@ -199,6 +199,40 @@ export const productContent: Record<string, ProductContent> = {
     obstacles: ["窗花", "外牆結構", "冷氣機"],
     measureKeys: ["量玻璃淨度或外框", "確認固定點位置"],
   },
+
+  // ===== 門類骨架（內容稍後補）=====
+  "old-sliding-door": {
+    intro: {
+      definition: "舊式趟門，多為單軌或雙軌鋁／鋼門，把手簡單，常見於唐樓、舊公屋、舊式廚房露台。",
+      appearance: "幼框、玻璃面積大、把手細小（多為凹位拉手）。",
+      sizeRange: "單扇闊 600–900mm，高度 1900–2100mm。",
+    },
+    scenes: { buildings: ["唐樓", "舊公屋", "舊私樓", "村屋"], rooms: ["廚房門", "露台門", "後巷門"] },
+  },
+  "twin-handle-sliding-door": {
+    intro: {
+      definition: "兩側把手趟門，門扇兩邊都有把手方便雙向開關，常見於廚房／露台。",
+      appearance: "兩側對稱把手，多為直立式或圓形拉手。",
+      sizeRange: "單扇闊 700–900mm。",
+    },
+    scenes: { buildings: ["公屋", "居屋", "私樓"], rooms: ["廚房門", "露台門"] },
+  },
+  "big-handle-sliding-door": {
+    intro: {
+      definition: "大把手趟門（新式落地門），把手大型直立、五金較重型，常見新私樓落地玻璃門。",
+      appearance: "大型直立把手（300–1500mm），雙層玻璃，框料較厚。",
+      sizeRange: "單扇闊 900–1500mm，高度 2100–2700mm。",
+    },
+    scenes: { buildings: ["新私樓", "豪宅", "服務式公寓"], rooms: ["客廳落地門", "主人房露台門"] },
+  },
+  "folding-door": {
+    intro: {
+      definition: "摺門，門扇可摺疊推到一邊，節省空間，常見浴室、廚房、細露台。",
+      appearance: "多塊細扇用鉸位連接，頂底有導軌。",
+      sizeRange: "整門闊 600–2400mm，每扇闊 200–400mm。",
+    },
+    scenes: { buildings: ["私樓", "服務式公寓"], rooms: ["浴室門", "廚房門", "細露台門"] },
+  },
 };
 
 export function getProductContent(slug: string): ProductContent | undefined {
