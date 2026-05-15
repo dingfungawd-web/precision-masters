@@ -11,7 +11,7 @@ export const Route = createFileRoute("/products/")({
       {
         name: "description",
         content:
-          "認識安裝對象（鋁窗 / 門）同我哋嘅產品（蚊網 / 貓網）配搭。",
+          "認識安裝對象（鋁窗 / 門）同我哋嘅 DF 產品配搭。",
       },
     ],
   }),
@@ -22,7 +22,7 @@ const groups: { key: ProductCategory; title: string; intro: string }[] = [
   {
     key: "window",
     title: "鋁窗類型（安裝對象）",
-    intro: "蚊網／貓網裝喺鋁窗上，所以第一步要識分窗。",
+    intro: "DF 產品裝喺鋁窗上，所以第一步要識分窗。",
   },
   {
     key: "door",
@@ -35,7 +35,7 @@ function ProductsIndex() {
   return (
     <PageShell
       title="門窗類型 + 產品配搭"
-      description="鋁窗同門係安裝對象（場地），蚊網／貓網先係我哋嘅產品。三層結構：大類 → 細款 → 對應產品配搭。"
+      description="鋁窗同門係安裝對象（場地），DF 產品先係我哋落單嘅嘢。三層結構：大類 → 細款 → 對應產品配搭。"
     >
       <div className="space-y-10">
         {groups.map((g) => (

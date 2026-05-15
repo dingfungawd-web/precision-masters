@@ -5,10 +5,10 @@ import { getProductsByCategory } from "@/lib/products";
 export const Route = createFileRoute("/nets")({
   head: () => ({
     meta: [
-      { title: "蚊網／貓網產品 — 度尺培訓中心" },
+      { title: "DF產品分類 — 度尺培訓中心" },
       {
         name: "description",
-        content: "我哋真正落單嘅產品：蚊網與貓網。按門窗類型配搭量度。",
+        content: "DF產品分類：H2回捲、H7趟門、口袋、平推、掩合、H2F透明窗花回捲、透明窗花、百摺款。",
       },
     ],
   }),
@@ -19,8 +19,8 @@ function NetsPage() {
   const items = getProductsByCategory("net");
   return (
     <PageShell
-      title="蚊網／貓網產品"
-      description="呢度係我哋真正落單嘅產品。安裝對象（鋁窗／門）請去『門窗類型』頁。"
+      title="DF產品分類"
+      description="呢度列出我哋真正落單嘅 DF 產品款式。安裝對象（鋁窗／門）請去『門窗類型』頁。"
     >
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((p) => (

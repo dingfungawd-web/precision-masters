@@ -17,7 +17,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "鋁窗、蚊網、貓網度尺培訓平台。產品規格、阻礙物應對、鋁通框架、Checklist 與錯誤案例庫一站集成。",
+          "鋁窗、門、DF產品度尺培訓平台。產品規格、阻礙物應對、鋁通框架、Checklist 與錯誤案例庫一站集成。",
       },
     ],
   }),
@@ -28,13 +28,13 @@ const sections = [
   {
     to: "/products",
     label: "門窗類型",
-    desc: "鋁窗與門係蚊網／貓網嘅安裝對象。先識分大類同細款。",
+    desc: "鋁窗與門係 DF 產品嘅安裝對象。先識分大類同細款。",
     icon: BookOpen,
   },
   {
     to: "/nets",
-    label: "蚊網／貓網產品",
-    desc: "我哋真正落單嘅產品。按門窗配搭量度。",
+    label: "DF產品分類",
+    desc: "我哋真正落單嘅產品款式。按門窗配搭量度。",
     icon: BookOpen,
   },
   {
