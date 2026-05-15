@@ -60,18 +60,54 @@ export const products: Product[] = [
     shortDesc: "可摺疊推開，浴室/露台常用",
   },
 
-  // ===== 產品（我哋裝上去嘅嘢）=====
+  // ===== DF產品分類（我哋真正落單嘅產品）=====
   {
-    slug: "mosquito-net",
-    name: "蚊網",
+    slug: "h2-recoil",
+    name: "H2回捲款",
     category: "net",
-    shortDesc: "防蚊蟲，一般夾於窗框／門框",
+    shortDesc: "回捲式設計，使用後自動收回",
   },
   {
-    slug: "cat-net",
-    name: "貓網",
+    slug: "h7-sliding",
+    name: "H7趟門款",
     category: "net",
-    shortDesc: "防寵物墮樓，多夾玻璃位或外框",
+    shortDesc: "趟門式設計，左右滑動開合",
+  },
+  {
+    slug: "pocket",
+    name: "口袋款",
+    category: "net",
+    shortDesc: "收納於口袋型框內，外觀簡潔",
+  },
+  {
+    slug: "push",
+    name: "平推款",
+    category: "net",
+    shortDesc: "平推式開合，操作直接",
+  },
+  {
+    slug: "hinged",
+    name: "掩合款",
+    category: "net",
+    shortDesc: "鉸位式開合，類似一般門扇",
+  },
+  {
+    slug: "h2f-clear-grille-recoil",
+    name: "H2F透明窗花回捲款",
+    category: "net",
+    shortDesc: "透明窗花配回捲設計，兼顧防護與外觀",
+  },
+  {
+    slug: "clear-grille",
+    name: "透明窗花",
+    category: "net",
+    shortDesc: "透明防護窗花，唔影響採光與視野",
+  },
+  {
+    slug: "pleated",
+    name: "百摺款",
+    category: "net",
+    shortDesc: "百摺式收納，適合大尺寸開口",
   },
 ];
 
