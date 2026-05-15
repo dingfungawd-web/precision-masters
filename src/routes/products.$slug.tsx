@@ -1,12 +1,14 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { PageShell, ContentPlaceholder } from "@/components/page-shell";
 import { getProduct, products } from "@/lib/products";
+import { getProductContent, type ProductContent } from "@/lib/product-content";
 
 export const Route = createFileRoute("/products/$slug")({
   loader: ({ params }) => {
     const product = getProduct(params.slug);
     if (!product) throw notFound();
-    return { product };
+    const content = getProductContent(params.slug);
+    return { product, content };
   },
   head: ({ loaderData }) => ({
     meta: loaderData
@@ -32,17 +34,21 @@ export const Route = createFileRoute("/products/$slug")({
 });
 
 const sections = [
-  { id: "spec", title: "規格" },
-  { id: "scene", title: "適用場景" },
-  { id: "limits", title: "極限尺寸" },
-  { id: "method", title: "量度方法" },
+  { id: "intro", title: "產品簡介" },
+  { id: "scenes", title: "常見使用場景" },
+  { id: "subtypes", title: "窗款細分" },
+  { id: "hardware", title: "五金與配件" },
+  { id: "obstacles", title: "現場常見阻礙物" },
+  { id: "measure", title: "度尺重點" },
+  { id: "net", title: "蚊網/貓網配搭" },
+  { id: "frame", title: "鋁通框架介入時機" },
   { id: "mnemonic", title: "口訣口令" },
   { id: "videos", title: "示範影片" },
   { id: "pitfalls", title: "常見伏位" },
 ];
 
 function ProductPage() {
-  const { product } = Route.useLoaderData();
+  const { product, content } = Route.useLoaderData();
 
   return (
     <PageShell title={product.name} description={product.shortDesc}>
@@ -62,12 +68,39 @@ function ProductPage() {
         </aside>
 
         <div className="space-y-10">
-          {sections.map((s) => (
-            <section key={s.id} id={s.id} className="scroll-mt-24">
-              <h2 className="mb-3 text-xl font-semibold">{s.title}</h2>
-              <ContentPlaceholder note={`${s.title}內容稍後填入。`} />
-            </section>
-          ))}
+          <Section id="intro" title="產品簡介">
+            <Intro c={content} />
+          </Section>
+          <Section id="scenes" title="常見使用場景">
+            <Scenes c={content} />
+          </Section>
+          <Section id="subtypes" title="窗款細分">
+            <SubTypes c={content} />
+          </Section>
+          <Section id="hardware" title="五金與配件">
+            <BulletList items={content?.hardware} note="五金資料稍後填入。" />
+          </Section>
+          <Section id="obstacles" title="現場常見阻礙物">
+            <ObstaclesBlock c={content} />
+          </Section>
+          <Section id="measure" title="度尺重點">
+            <BulletList items={content?.measureKeys} note="度尺重點稍後填入。" />
+          </Section>
+          <Section id="net" title="蚊網/貓網配搭">
+            <BulletList items={content?.netPairing} note="配搭重點稍後填入。" />
+          </Section>
+          <Section id="frame" title="鋁通框架介入時機">
+            <FrameBlock c={content} />
+          </Section>
+          <Section id="mnemonic" title="口訣口令">
+            <ContentPlaceholder note="口訣稍後一齊諗，現階段留空。" />
+          </Section>
+          <Section id="videos" title="示範影片">
+            <ContentPlaceholder note="樣板架及現場示範影片稍後上載。" />
+          </Section>
+          <Section id="pitfalls" title="常見伏位">
+            <BulletList items={content?.pitfalls} note="伏位案例稍後整理。" />
+          </Section>
         </div>
       </div>
 
@@ -90,5 +123,159 @@ function ProductPage() {
           ))}
       </div>
     </PageShell>
+  );
+}
+
+function Section({
+  id,
+  title,
+  children,
+}: {
+  id: string;
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section id={id} className="scroll-mt-24">
+      <h2 className="mb-3 text-xl font-semibold">{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+function Intro({ c }: { c?: ProductContent }) {
+  if (!c?.intro) return <ContentPlaceholder note="產品簡介稍後填入。" />;
+  return (
+    <div className="space-y-3 rounded-lg border border-border bg-card p-5 text-sm">
+      <Field label="定義" value={c.intro.definition} />
+      <Field label="外觀特徵" value={c.intro.appearance} />
+      <Field label="常見尺寸" value={c.intro.sizeRange} />
+    </div>
+  );
+}
+
+function Field({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="grid grid-cols-[80px_1fr] gap-3">
+      <span className="text-muted-foreground">{label}</span>
+      <span>{value}</span>
+    </div>
+  );
+}
+
+function Scenes({ c }: { c?: ProductContent }) {
+  if (!c?.scenes) return <ContentPlaceholder note="場景資料稍後填入。" />;
+  return (
+    <div className="space-y-3 rounded-lg border border-border bg-card p-5 text-sm">
+      <TagRow label="樓宇類型" items={c.scenes.buildings} />
+      <TagRow label="房間位置" items={c.scenes.rooms} />
+      {c.scenes.era ? <Field label="年代特徵" value={c.scenes.era} /> : null}
+    </div>
+  );
+}
+
+function TagRow({ label, items }: { label: string; items: string[] }) {
+  return (
+    <div className="grid grid-cols-[80px_1fr] gap-3">
+      <span className="text-muted-foreground">{label}</span>
+      <div className="flex flex-wrap gap-1.5">
+        {items.map((it) => (
+          <span
+            key={it}
+            className="rounded bg-muted px-2 py-0.5 text-xs text-foreground"
+          >
+            {it}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function SubTypes({ c }: { c?: ProductContent }) {
+  if (!c?.subTypes?.length)
+    return <ContentPlaceholder note="窗款細分稍後填入。" />;
+  return (
+    <div className="grid gap-3 md:grid-cols-3">
+      {c.subTypes.map((s) => (
+        <div key={s.name} className="rounded-lg border border-border bg-card p-4">
+          <h3 className="mb-1 font-semibold">{s.name}</h3>
+          <p className="mb-2 text-sm text-muted-foreground">{s.desc}</p>
+          {s.handle ? (
+            <p className="text-xs">
+              <span className="text-muted-foreground">把手：</span>
+              {s.handle}
+            </p>
+          ) : null}
+          {s.notes?.length ? (
+            <ul className="mt-2 list-inside list-disc space-y-0.5 text-xs text-muted-foreground">
+              {s.notes.map((n) => (
+                <li key={n}>{n}</li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function ObstaclesBlock({ c }: { c?: ProductContent }) {
+  if (!c?.obstacles?.length)
+    return <ContentPlaceholder note="阻礙物清單稍後填入。" />;
+  return (
+    <div className="rounded-lg border border-border bg-card p-5">
+      <ul className="grid gap-2 text-sm sm:grid-cols-2">
+        {c.obstacles.map((o) => (
+          <li key={o} className="flex gap-2">
+            <span className="text-muted-foreground">•</span>
+            <span>{o}</span>
+          </li>
+        ))}
+      </ul>
+      <Link
+        to="/obstacles"
+        className="mt-4 inline-block text-sm text-primary hover:underline"
+      >
+        詳細處理方法 → 阻礙物圖鑑
+      </Link>
+    </div>
+  );
+}
+
+function FrameBlock({ c }: { c?: ProductContent }) {
+  if (!c?.frameTrigger?.length)
+    return <ContentPlaceholder note="鋁通框架介入時機稍後填入。" />;
+  return (
+    <div className="rounded-lg border border-border bg-card p-5">
+      <ul className="space-y-2 text-sm">
+        {c.frameTrigger.map((f) => (
+          <li key={f} className="flex gap-2">
+            <span className="text-muted-foreground">•</span>
+            <span>{f}</span>
+          </li>
+        ))}
+      </ul>
+      <Link
+        to="/frame"
+        className="mt-4 inline-block text-sm text-primary hover:underline"
+      >
+        標準做法 → 鋁通框架方案
+      </Link>
+    </div>
+  );
+}
+
+function BulletList({ items, note }: { items?: string[]; note: string }) {
+  if (!items?.length) return <ContentPlaceholder note={note} />;
+  return (
+    <ul className="space-y-2 rounded-lg border border-border bg-card p-5 text-sm">
+      {items.map((it) => (
+        <li key={it} className="flex gap-2">
+          <span className="text-muted-foreground">•</span>
+          <span>{it}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
