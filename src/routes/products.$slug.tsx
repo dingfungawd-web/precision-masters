@@ -58,15 +58,17 @@ function ProductPage() {
       <div className="mt-6 grid gap-8 lg:grid-cols-[200px_1fr]">
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <nav className="flex flex-row gap-2 overflow-x-auto lg:flex-col lg:gap-1">
-            {sections.map((s) => (
-              <a
-                key={s.id}
-                href={`#${s.id}`}
-                className="whitespace-nowrap rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-accent hover:text-accent-foreground"
-              >
-                {s.title}
-              </a>
-            ))}
+            {sections
+              .filter((s) => !s.netOnly || product.category === "net")
+              .map((s) => (
+                <a
+                  key={s.id}
+                  href={`#${s.id}`}
+                  className="whitespace-nowrap rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+                >
+                  {s.title}
+                </a>
+              ))}
           </nav>
         </aside>
 
