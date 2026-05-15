@@ -27,8 +27,8 @@ export const Route = createFileRoute("/")({
 const sections = [
   {
     to: "/products",
-    label: "產品分頁",
-    desc: "四款鋁窗 + 蚊網/貓網的規格、場景、極限尺寸、量法",
+    label: "門窗類型 + 產品配搭",
+    desc: "鋁窗／門係安裝對象，蚊網／貓網係產品。三層結構帶你由認識場地到落單。",
     icon: BookOpen,
   },
   {
@@ -90,7 +90,7 @@ function HomePage() {
       </section>
 
       <section>
-        <h2 className="mb-4 text-xl font-semibold">產品快速入口</h2>
+        <h2 className="mb-4 text-xl font-semibold">快速入口</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {products.map((p) => (
             <Link
@@ -102,7 +102,11 @@ function HomePage() {
               <div className="mb-1 flex items-center justify-between">
                 <span className="font-medium">{p.name}</span>
                 <span className="rounded bg-muted px-2 py-0.5 text-xs text-muted-foreground">
-                  {p.category === "window" ? "鋁窗" : "網類"}
+                  {p.category === "window"
+                    ? "鋁窗"
+                    : p.category === "door"
+                      ? "門"
+                      : "產品"}
                 </span>
               </div>
               <p className="text-sm text-muted-foreground">{p.shortDesc}</p>

@@ -1,6 +1,6 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { PageShell, ContentPlaceholder } from "@/components/page-shell";
-import { getProduct, products } from "@/lib/products";
+import { getProduct, products, type ProductCategory } from "@/lib/products";
 import { getProductContent, type ProductContent } from "@/lib/product-content";
 
 export const Route = createFileRoute("/products/$slug")({
@@ -52,7 +52,9 @@ function ProductPage() {
 
   return (
     <PageShell title={product.name} description={product.shortDesc}>
-      <div className="grid gap-8 lg:grid-cols-[200px_1fr]">
+      <CategoryTag category={product.category} />
+      <PairingBanner category={product.category} />
+      <div className="mt-6 grid gap-8 lg:grid-cols-[200px_1fr]">
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <nav className="flex flex-row gap-2 overflow-x-auto lg:flex-col lg:gap-1">
             {sections.map((s) => (
@@ -277,5 +279,53 @@ function BulletList({ items, note }: { items?: string[]; note: string }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+const categoryLabel: Record<ProductCategory, string> = {
+  window: "鋁窗（安裝對象）",
+  door: "門（安裝對象）",
+  net: "產品",
+};
+
+function CategoryTag({ category }: { category: ProductCategory }) {
+  return (
+    <div className="mb-3">
+      <span className="inline-block rounded bg-muted px-2 py-0.5 text-xs text-muted-foreground">
+        {categoryLabel[category]}
+      </span>
+    </div>
+  );
+}
+
+function PairingBanner({ category }: { category: ProductCategory }) {
+  if (category === "net") {
+    return (
+      <div className="rounded-lg border border-border bg-card p-4 text-sm">
+        <span className="text-muted-foreground">安裝對象：</span>
+        <Link to="/products" className="text-primary hover:underline">
+          鋁窗 / 門類型
+        </Link>
+        <span className="text-muted-foreground">　·　度尺前先確認場地分類。</span>
+      </div>
+    );
+  }
+  const nets = products.filter((p) => p.category === "net");
+  return (
+    <div className="rounded-lg border border-border bg-card p-4 text-sm">
+      <span className="text-muted-foreground">對應產品配搭：</span>
+      <span className="ml-1 inline-flex flex-wrap gap-2">
+        {nets.map((n) => (
+          <Link
+            key={n.slug}
+            to="/products/$slug"
+            params={{ slug: n.slug }}
+            className="text-primary hover:underline"
+          >
+            {n.name}
+          </Link>
+        ))}
+      </span>
+    </div>
   );
 }
