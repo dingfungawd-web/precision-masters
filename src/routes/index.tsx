@@ -90,7 +90,7 @@ function HomePage() {
       </section>
 
       <section>
-        <h2 className="mb-4 text-xl font-semibold">產品快速入口</h2>
+        <h2 className="mb-4 text-xl font-semibold">快速入口</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {products.map((p) => (
             <Link
@@ -102,7 +102,11 @@ function HomePage() {
               <div className="mb-1 flex items-center justify-between">
                 <span className="font-medium">{p.name}</span>
                 <span className="rounded bg-muted px-2 py-0.5 text-xs text-muted-foreground">
-                  {p.category === "window" ? "鋁窗" : "網類"}
+                  {p.category === "window"
+                    ? "鋁窗"
+                    : p.category === "door"
+                      ? "門"
+                      : "產品"}
                 </span>
               </div>
               <p className="text-sm text-muted-foreground">{p.shortDesc}</p>
