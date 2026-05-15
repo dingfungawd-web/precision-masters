@@ -36,6 +36,7 @@ export const Route = createFileRoute("/products/$slug")({
 
 const sections = [
   { id: "intro", title: "產品簡介" },
+  { id: "supplier", title: "供應商規格", netOnly: true },
   { id: "scenes", title: "常見使用場景" },
   { id: "subtypes", title: "窗款細分" },
   { id: "hardware", title: "五金與配件" },
