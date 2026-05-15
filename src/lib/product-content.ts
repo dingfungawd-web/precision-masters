@@ -309,6 +309,77 @@ export const productContent: Record<string, ProductContent> = {
     ],
   },
 
+  // ===== DF產品：H2F 透明窗花回卷款（供應商規格）=====
+  "h2f-clear-grille-recoil": {
+    intro: {
+      definition:
+        "H2F【安心】隱形護欄回捲紗窗：為外開窗提供「透明護欄 + 回捲紗窗」二合一防護方案。",
+      appearance: "回捲紗窗 + PC 透明護欄（打釘安裝），拼框位有外裝軟護角。",
+      sizeRange: "極限尺寸 W300×H350 至 W700×H1500。",
+    },
+    scenes: {
+      buildings: ["私樓", "高層住宅"],
+      rooms: ["陽台", "睡房", "書房"],
+    },
+    supplierSpec: {
+      brand: "Hennesa 漢紗",
+      productName: "H2F【安心】隱形護欄回捲紗窗",
+      summary: "一款讓外開窗同時擁有「安全感」與「通透感」的防護回捲紗窗。",
+      applicableWindow: "外開窗（適配把手懸空高度 ≥ 30mm 的正裝大把手；無門洞款 PC 條間距 110–130mm）",
+      applicableScenes: ["陽台", "睡房", "書房"],
+      colors: ["噴塗 啞光金屬灰", "噴塗 啞光棕色"],
+      pricing: [
+        { variant: "H2F 噴塗（玻纖網）帶門洞", positioning: "引流", price: "¥699 / m²" },
+        { variant: "H2F 噴塗（玻纖網）不帶門洞", positioning: "引流", price: "¥599 / m²" },
+      ],
+      valuePoints: [
+        { dimension: "安全", buyPoint: "透明護欄 + 牢固安裝 + 防磕碰", pitch: "看得見嘅防護，睇唔見嘅安全隱患" },
+        { dimension: "美觀", buyPoint: "通透不擋景 + 窗面清爽", pitch: "安全唔犧牲顏值，風景依舊" },
+        { dimension: "好用", buyPoint: "回捲順暢 + 不礙窗開啟", pitch: "每日順手一啲，生活省心一啲" },
+        { dimension: "省心", buyPoint: "安裝快 + 維護易", pitch: "裝得快，用得耐，修得平" },
+        { dimension: "划算", buyPoint: "技術成熟 + 二合一功能", pitch: "一份投入，兩份收穫" },
+      ],
+      structureFeatures: [
+        "回捲紗窗與護欄分開設計，護欄打釘安裝，牢固便捷",
+        "回捲部分採用 H2 系統，穩定性好",
+        "拼框處外裝軟護角，防磕碰",
+        "PC 透明護欄，防墜落兼不擋景",
+      ],
+      profileSpec: [
+        { part: "網盒", faceMm: 53, thicknessMm: 64 },
+        { part: "第四方型材", faceMm: 16, thicknessMm: 35 },
+        { part: "把手", faceMm: 38, thicknessMm: 17 },
+        { part: "滑道", faceMm: 32, thicknessMm: 35 },
+      ],
+      sizeLimit: { max: "W700 × H1500", min: "W300 × H350" },
+      netMaterials: ["玻纖網（標配）"],
+      installVariants: [
+        "樣式 1 有門洞款：矮把手（拐彎把手）／側把手／正裝大把手",
+        "樣式 2 無門洞款：適用把手懸空高度 ≥ 30mm 的正裝大把手，PC 條間距 110–130mm",
+      ],
+      measureNotes: [
+        "正裝大把手：先量把手懸空高度，≥ 30mm 才可做；把手總長 < 200mm 才可製作",
+        "矮／側把手：把手側邊框尺寸需 > 16mm；把手總長 < 200mm",
+        "三項必量：成品寬 W、成品高 H、成品把手下口尺寸",
+      ],
+      orderTemplate: [
+        { field: "產品名稱", value: "H2F【安心】隱形護欄回捲紗窗" },
+        { field: "位置" },
+        { field: "顏色", value: "啞光金屬灰 / 啞光棕色" },
+        { field: "把手類型", value: "矮把手 / 側裝把手 / 正裝大把手" },
+        { field: "成品寬 W" },
+        { field: "成品高 H" },
+        { field: "把手下口尺寸" },
+        { field: "售後歸類劃分" },
+        { field: "實際面積／長度" },
+      ],
+      troubleshooting: [
+        { issue: "回捲紗回收過快", cause: "彈力過大", fix: "逆時針調節調速器，適當減小彈力" },
+      ],
+      customizable: { canModify: false, canRecolor: false },
+    },
+  },
+
   // ===== 門類骨架（內容稍後補）=====
   "old-sliding-door": {
     intro: {
