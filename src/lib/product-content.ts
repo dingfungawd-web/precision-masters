@@ -202,6 +202,52 @@ export const productContent: Record<string, ProductContent> = {
     },
     obstacles: ["把手凸出", "鎖點凸柱", "鉸位", "窗花"],
     measureKeys: ["按窗型避位", "三點度法取最窄"],
+    decisionTree: [
+      {
+        id: "start",
+        question: "現場係咩窗型？",
+        options: [
+          { answer: "趟窗（推拉）", next: "sliding" },
+          { answer: "港式窗（直窗／橫窗／氣窗）", next: "hk" },
+          { answer: "多點鎖窗", next: "multilock" },
+          { answer: "幕牆窗（無傳統框）", next: "curtain" },
+        ],
+      },
+      {
+        id: "sliding",
+        question: "有冇現有紗窗軌？",
+        options: [
+          { answer: "有，仲可以用", result: "舊軌翻新蚊網（最慳成本）" },
+          { answer: "有但變形／鬆", result: "拆舊軌 → 砌鋁通框 + 新蚊網" },
+          { answer: "冇紗窗軌", result: "夾框式蚊網或磁吸蚊網" },
+        ],
+      },
+      {
+        id: "hk",
+        question: "把手／鉸位有冇阻礙？",
+        options: [
+          { answer: "把手凸 < 50mm，框夠位", result: "標準夾框蚊網（預避位）" },
+          { answer: "把手凸 > 50mm 或窗花太貼", result: "砌鋁通加深框 + 蚊網" },
+          { answer: "氣窗", result: "磁吸蚊網或固定式蚊網（單獨落單）" },
+        ],
+      },
+      {
+        id: "multilock",
+        question: "鎖點凸柱影唔影響扣位？",
+        options: [
+          { answer: "影響", result: "砌鋁通避鎖點 + 蚊網" },
+          { answer: "唔影響", result: "標準夾框蚊網（量足把手避位）" },
+        ],
+      },
+      {
+        id: "curtain",
+        question: "係固定定開合？",
+        options: [
+          { answer: "固定", result: "夾玻璃式蚊網" },
+          { answer: "局部開合", result: "開合扇單獨落單蚊網" },
+        ],
+      },
+    ],
   },
 
   "cat-net": {
@@ -212,6 +258,34 @@ export const productContent: Record<string, ProductContent> = {
     },
     obstacles: ["窗花", "外牆結構", "冷氣機"],
     measureKeys: ["量玻璃淨度或外框", "確認固定點位置"],
+    decisionTree: [
+      {
+        id: "start",
+        question: "客人想點裝？",
+        options: [
+          { answer: "夾窗框內側（唔影響外觀）", next: "inner" },
+          { answer: "外牆／露台外圍（最大覆蓋）", next: "outer" },
+          { answer: "齋夾玻璃位", result: "夾玻璃式貓網（適合幕牆／落地窗）" },
+        ],
+      },
+      {
+        id: "inner",
+        question: "窗框深度夠唔夠（≥ 30mm）？",
+        options: [
+          { answer: "夠", result: "夾框式貓網 + 加固支柱" },
+          { answer: "唔夠", result: "砌鋁通外框 → 再裝貓網" },
+        ],
+      },
+      {
+        id: "outer",
+        question: "有冇窗花／冷氣機阻擋？",
+        options: [
+          { answer: "冇阻擋", result: "外牆鋁通框 + 貓網（標準做法）" },
+          { answer: "有窗花", result: "窗花外掛貓網（固定於窗花上）" },
+          { answer: "有冷氣機", result: "避冷氣機分段做框 + 貓網" },
+        ],
+      },
+    ],
   },
 
   // ===== 門類骨架（內容稍後補）=====
