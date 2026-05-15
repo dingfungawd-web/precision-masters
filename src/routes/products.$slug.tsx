@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { PageShell, ContentPlaceholder } from "@/components/page-shell";
 import { getProduct, products, type ProductCategory } from "@/lib/products";
