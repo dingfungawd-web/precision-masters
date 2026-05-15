@@ -276,6 +276,75 @@ function FrameBlock({ c }: { c?: ProductContent }) {
   );
 }
 
+function DecisionTree({ c }: { c?: ProductContent }) {
+  const [path, setPath] = useState<string[]>(["start"]);
+  const [result, setResult] = useState<string | null>(null);
+  const nodes = c?.decisionTree;
+
+  if (!nodes?.length)
+    return <ContentPlaceholder note="決策樹流程稍後填入。" />;
+
+  const reset = () => {
+    setPath(["start"]);
+    setResult(null);
+  };
+
+  return (
+    <div className="space-y-3">
+      {path.map((nodeId, idx) => {
+        const node = nodes.find((n) => n.id === nodeId);
+        if (!node) return null;
+        const answered = idx < path.length - 1 || result !== null;
+        return (
+          <div
+            key={`${nodeId}-${idx}`}
+            className="rounded-lg border border-border bg-card p-4"
+          >
+            <div className="mb-2 text-xs text-muted-foreground">
+              步驟 {idx + 1}
+            </div>
+            <div className="mb-3 font-medium">{node.question}</div>
+            <div className="flex flex-wrap gap-2">
+              {node.options.map((opt) => (
+                <button
+                  key={opt.answer}
+                  disabled={answered}
+                  onClick={() => {
+                    if (opt.next) {
+                      setPath([...path.slice(0, idx + 1), opt.next]);
+                      setResult(null);
+                    } else if (opt.result) {
+                      setPath(path.slice(0, idx + 1));
+                      setResult(opt.result);
+                    }
+                  }}
+                  className="rounded-md border border-border px-3 py-1.5 text-sm transition-colors hover:border-primary hover:bg-accent disabled:opacity-50 disabled:hover:border-border disabled:hover:bg-transparent"
+                >
+                  {opt.answer}
+                </button>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+      {result ? (
+        <div className="rounded-lg border-2 border-primary bg-primary/5 p-4">
+          <div className="mb-1 text-xs font-semibold text-primary">建議方案</div>
+          <div className="text-sm">{result}</div>
+        </div>
+      ) : null}
+      {(path.length > 1 || result) && (
+        <button
+          onClick={reset}
+          className="text-sm text-muted-foreground hover:text-primary"
+        >
+          ↺ 重新開始
+        </button>
+      )}
+    </div>
+  );
+}
+
 function BulletList({ items, note }: { items?: string[]; note: string }) {
   if (!items?.length) return <ContentPlaceholder note={note} />;
   return (
