@@ -380,6 +380,81 @@ export const productContent: Record<string, ProductContent> = {
     },
   },
 
+  // ===== DF產品：口袋款（H43 滑蓋小平開紗窗 — 供應商規格）=====
+  "pocket": {
+    intro: {
+      definition:
+        "H43 滑蓋小平開紗窗：為外開窗適配內開小平開紗窗的口袋式解決方案。",
+      appearance: "窄邊框、內扇 4 個護角、雙點鎖 + 密碼／鑰匙雙重鎖，配可拆天地軸。",
+      sizeRange: "極限尺寸 W400×H700 至 W700×H1500。",
+    },
+    scenes: {
+      buildings: ["私樓", "高層住宅"],
+      rooms: ["陽台", "睡房", "書房", "廚房"],
+    },
+    supplierSpec: {
+      brand: "Hennesa 漢紗",
+      productName: "H43 滑蓋小平開紗窗",
+      summary: "為外開窗提供內開小平開紗窗解決方案的口袋款式。",
+      applicableWindow: "外開窗（適配把手座寬度 ≤ 30mm，高度 ≤ 180mm）",
+      applicableScenes: ["陽台", "睡房", "書房", "廚房"],
+      colors: ["噴塗 灰砂紋", "噴塗 棕砂紋", "瓷泳 星空灰絲"],
+      pricing: [
+        { variant: "H43 噴塗（304L）", positioning: "引流", price: "¥499 / m²" },
+        { variant: "H43 瓷泳（304L）", positioning: "引流", price: "¥599 / m²" },
+      ],
+      valuePoints: [
+        { dimension: "美觀", buyPoint: "窄邊框設計", pitch: "唔遮擋視線，提升整體家居顏值" },
+        { dimension: "耐用", buyPoint: "外框＋內扇 4 個護角", pitch: "延長產品壽命，減少損壞風險" },
+        { dimension: "防護", buyPoint: "雙點鎖結構", pitch: "關閉更緊密，防蚊防塵效果更好" },
+        { dimension: "易用", buyPoint: "可拆天地軸快拆紗扇", pitch: "清潔方便，省時省力" },
+        { dimension: "安全", buyPoint: "密碼 + 鑰匙雙重鎖", pitch: "防盜防誤開，啱有兒童或寵物嘅家庭" },
+        { dimension: "適配", buyPoint: "專為外開窗設計", pitch: "解決外開窗無法裝普通紗窗嘅痛點" },
+      ],
+      structureFeatures: [
+        "窄邊框設計，視覺通透",
+        "外框及內扇均設護角（內扇 4 個）",
+        "雙點鎖結構，鎖閉效果更佳",
+        "可拆天地軸，紗扇快拆便清潔",
+        "密碼 + 鑰匙雙重鎖，防誤開",
+        "45° 拼角組角工藝",
+      ],
+      profileSpec: [
+        { part: "原生鋁材 6063-T5（壁厚）", faceMm: 0, thicknessMm: 1.2 },
+      ],
+      sizeLimit: { max: "W700 × H1500", min: "W400 × H700" },
+      netMaterials: ["304L 耐腐消光網（20 目，絲徑 0.18mm，網孔 1.07mm，噴塗）"],
+      installVariants: [
+        "副頭高度 = 80mm 或 ≥ 150mm",
+        "把手座寬度 ≤ 30mm、高度 ≤ 180mm",
+      ],
+      measureNotes: [
+        "測量方式：內徑尺寸（外開窗扇打開，窗框型材內口見光尺寸）",
+        "把手左中心距窗框邊緣 C > 44mm（重要）",
+        "其餘三邊安裝尺寸宜 > 24mm",
+        "尺寸 F 須 ≥ 460mm，否則滑蓋推唔上去",
+        "尺寸 E 須 > 220mm；E 與 F 均不含副頭尺寸",
+        "把手座寬度 B < 30mm、高度 h < 180mm 提高容錯率",
+        "若邊框尺寸 < 24mm，安裝外觀有影響，要事先同客人講清楚",
+      ],
+      orderTemplate: [
+        { field: "產品名稱", value: "H43 滑蓋小平開紗窗" },
+        { field: "位置" },
+        { field: "顏色", value: "灰砂紋 / 棕砂紋 / 星空灰絲（瓷泳）" },
+        { field: "成品寬 W" },
+        { field: "成品高 H" },
+        { field: "副頭高度", value: "80mm 或 ≥150mm" },
+        { field: "把手座寬度 B / 高度 h" },
+        { field: "尺寸 E / F" },
+      ],
+      troubleshooting: [
+        { issue: "滑蓋推唔上去", cause: "尺寸 F < 460mm", fix: "重新核對 F 尺寸，必要時改規格或退單" },
+        { issue: "外觀邊框細", cause: "邊框 < 24mm", fix: "下單前同客人講清楚外觀影響" },
+      ],
+      customizable: { canModify: true, canRecolor: false },
+    },
+  },
+
   // ===== 門類骨架（內容稍後補）=====
   "old-sliding-door": {
     intro: {
