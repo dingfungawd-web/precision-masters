@@ -52,7 +52,9 @@ function ProductPage() {
 
   return (
     <PageShell title={product.name} description={product.shortDesc}>
-      <div className="grid gap-8 lg:grid-cols-[200px_1fr]">
+      <CategoryTag category={product.category} />
+      <PairingBanner category={product.category} />
+      <div className="mt-6 grid gap-8 lg:grid-cols-[200px_1fr]">
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <nav className="flex flex-row gap-2 overflow-x-auto lg:flex-col lg:gap-1">
             {sections.map((s) => (
