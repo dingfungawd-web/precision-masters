@@ -455,6 +455,86 @@ export const productContent: Record<string, ProductContent> = {
     },
   },
 
+  // ===== DF產品：H7 趟門款（H7 全景平移紗門 — 供應商規格）=====
+  "h7-sliding": {
+    intro: {
+      definition:
+        "H7 全景平移紗門：適用於陽台、露台、花園等大開口位置嘅平移式紗門，主打高透視野同極薄外框。",
+      appearance: "上方可視面 39mm、外框可視面 25mm、地軌可視面 21mm；側面僅 36mm 極薄結構，內藏式防撞膠條。",
+      sizeRange: "單扇 W1500×H3000；對碰 W3000×H3000。",
+    },
+    scenes: {
+      buildings: ["私樓", "高層住宅", "別墅／村屋"],
+      rooms: ["陽台", "露台", "花園"],
+    },
+    supplierSpec: {
+      brand: "Hennesa 漢紗",
+      productName: "H7 平移紗門",
+      summary: "高透防護一體、防撞升級、極薄外框嘅平移式紗門，主打陽台／露台／花園落地位。",
+      applicableWindow: "平移門（單扇單軌 / 雙扇單軌對碰）",
+      applicableScenes: ["陽台", "露台", "花園"],
+      colors: ["噴塗 灰色", "噴塗 棕色"],
+      pricing: [
+        { variant: "H7 標配 20 金剛網", positioning: "主推", price: "—（以實際報價單為準）" },
+        { variant: "H7 選配 30 金剛網", positioning: "升級", price: "—（以實際報價單為準）" },
+      ],
+      valuePoints: [
+        { dimension: "高透防護", buyPoint: "20 高清金剛網（0.18 絲徑）", pitch: "全景高清視野，唔似傳統金剛網咁焗" },
+        { dimension: "防撞升級", buyPoint: "內藏式防撞膠條", pitch: "美觀提升，撞門唔響都唔損" },
+        { dimension: "順滑耐用", buyPoint: "歐派克上彈跳輪", pitch: "高低可調，無脫軌、無擺動" },
+        { dimension: "鎖閉安心", buyPoint: "雙點鈎鎖 + LED 開關指示燈", pitch: "鎖咗未鎖咗，一眼睇到" },
+        { dimension: "極薄安裝", buyPoint: "側面 36mm 極薄結構", pitch: "啱用喺淺洞口，唔搶位" },
+      ],
+      structureFeatures: [
+        "鋁合金 6063-T6，壁厚 1.4mm",
+        "高端寶高定制鎖具，雙點鈎鎖 + LED 指示燈",
+        "歐派克上彈跳輪 + 不鏽鋼下軌道，承重順滑",
+        "內藏式防撞膠條",
+        "超低地軌（地軌可視面 21mm，寬度 36mm）",
+        "安裝方式：內安 / 外安；開啟方式：單扇單軌 / 雙扇單軌（對碰）",
+      ],
+      profileSpec: [
+        { part: "上方外框", faceMm: 39, thicknessMm: 36 },
+        { part: "外框（側）", faceMm: 25, thicknessMm: 36 },
+        { part: "地軌", faceMm: 21, thicknessMm: 36 },
+        { part: "內扇（豎）", faceMm: 70, thicknessMm: 28 },
+        { part: "內扇（橫）", faceMm: 31, thicknessMm: 36 },
+      ],
+      sizeLimit: { max: "單扇 W1500×H3000 / 對碰 W3000×H3000", min: "—" },
+      netMaterials: [
+        "標配：20 金剛網（0.18 絲徑，304 不鏽鋼，先著色後編織，防鏽防腐）",
+        "選配：30 金剛網（0.3 絲徑 16 目，通風透光更好，啱有老人小朋友／寵物嘅家庭）",
+      ],
+      installVariants: [
+        "單扇單軌（雙扇單軌時，內扇一邊會多一條收口條，安裝後可視面 85mm，厚度 36mm）",
+        "雙扇單軌對碰",
+        "安裝方式：內安 / 外安",
+      ],
+      measureNotes: [
+        "測量精確到毫米，闊高各量 3 個尺寸（左中右、上中下）取最小值，再扣減 5mm 防洞口不正",
+        "需打釘安裝；邊框與牆身縫隙 > 5mm 要打玻璃膠收口",
+        "確認開啟方式：單軌單扇 vs 單軌對碰",
+        "確認安裝方式：內安 vs 外安（影響可視面同收口）",
+      ],
+      orderTemplate: [
+        { field: "產品名稱", value: "H7 平移紗門" },
+        { field: "位置" },
+        { field: "顏色", value: "灰色 / 棕色" },
+        { field: "網材", value: "20 金剛網（標配）/ 30 金剛網（選配）" },
+        { field: "開啟方式", value: "單扇單軌 / 雙扇單軌對碰" },
+        { field: "安裝方式", value: "內安 / 外安" },
+        { field: "成品寬 W" },
+        { field: "成品高 H" },
+      ],
+      troubleshooting: [
+        { issue: "上輪未頂住上軌", cause: "彈跳輪未調好", fix: "掛扇時將紗扇放入框內，順時針調節上輪直至完全彈起頂住上軌" },
+        { issue: "封蓋打釘打到組角片", cause: "螺絲距離邊位太近", fix: "封蓋螺絲與上下距離 ≥ 100mm" },
+        { issue: "外框見到螺絲", cause: "未做大小孔", fix: "外框螺絲必須採用大小孔 + 孔塞，表面唔可以見到螺絲" },
+      ],
+      customizable: { canModify: true, canRecolor: false },
+    },
+  },
+
   // ===== 門類骨架（內容稍後補）=====
   "old-sliding-door": {
     intro: {
