@@ -4,6 +4,7 @@ import { Ruler } from "lucide-react";
 const navItems: { to: string; label: string; exact?: boolean }[] = [
   { to: "/", label: "首頁", exact: true },
   { to: "/products", label: "門窗類型" },
+  { to: "/nets", label: "蚊網／貓網" },
   { to: "/obstacles", label: "阻礙物圖鑑" },
   { to: "/frame", label: "鋁通框架" },
   { to: "/checklist", label: "度尺 Checklist" },
