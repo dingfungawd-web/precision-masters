@@ -27,8 +27,8 @@ export const Route = createFileRoute("/")({
 const sections = [
   {
     to: "/products",
-    label: "產品分頁",
-    desc: "四款鋁窗 + 蚊網/貓網的規格、場景、極限尺寸、量法",
+    label: "門窗類型 + 產品配搭",
+    desc: "鋁窗／門係安裝對象，蚊網／貓網係產品。三層結構帶你由認識場地到落單。",
     icon: BookOpen,
   },
   {
