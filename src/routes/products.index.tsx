@@ -27,11 +27,6 @@ const groups: { key: ProductCategory; title: string; intro: string }[] = [
     title: "門類型（安裝對象）",
     intro: "趟門、摺門等都係常見安裝場地，五金與軌道與窗唔同。",
   },
-  {
-    key: "net",
-    title: "我哋嘅產品（蚊網／貓網）",
-    intro: "真正落單嘅產品，要按上面嘅安裝對象配搭量度。",
-  },
 ];
 
 function ProductsIndex() {
