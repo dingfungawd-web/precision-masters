@@ -281,3 +281,51 @@ function BulletList({ items, note }: { items?: string[]; note: string }) {
     </ul>
   );
 }
+
+const categoryLabel: Record<ProductCategory, string> = {
+  window: "鋁窗（安裝對象）",
+  door: "門（安裝對象）",
+  net: "產品",
+};
+
+function CategoryTag({ category }: { category: ProductCategory }) {
+  return (
+    <div className="mb-3">
+      <span className="inline-block rounded bg-muted px-2 py-0.5 text-xs text-muted-foreground">
+        {categoryLabel[category]}
+      </span>
+    </div>
+  );
+}
+
+function PairingBanner({ category }: { category: ProductCategory }) {
+  if (category === "net") {
+    return (
+      <div className="rounded-lg border border-border bg-card p-4 text-sm">
+        <span className="text-muted-foreground">安裝對象：</span>
+        <Link to="/products" className="text-primary hover:underline">
+          鋁窗 / 門類型
+        </Link>
+        <span className="text-muted-foreground">　·　度尺前先確認場地分類。</span>
+      </div>
+    );
+  }
+  const nets = products.filter((p) => p.category === "net");
+  return (
+    <div className="rounded-lg border border-border bg-card p-4 text-sm">
+      <span className="text-muted-foreground">對應產品配搭：</span>
+      <span className="ml-1 inline-flex flex-wrap gap-2">
+        {nets.map((n) => (
+          <Link
+            key={n.slug}
+            to="/products/$slug"
+            params={{ slug: n.slug }}
+            className="text-primary hover:underline"
+          >
+            {n.name}
+          </Link>
+        ))}
+      </span>
+    </div>
+  );
+}
