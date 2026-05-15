@@ -112,20 +112,27 @@ export const productContent: Record<string, ProductContent> = {
 
   "sliding-window": {
     intro: {
-      definition: "趟窗（推拉窗），窗扇沿路軌左右滑動，香港最常見窗型。",
+      definition:
+        "趟窗（推拉窗），窗扇沿路軌左右滑動，香港舊式有露台公屋最常見窗型。",
       appearance: "兩條或以上水平路軌，窗扇可重疊。",
-      sizeRange: "整窗闊度 1200–3000mm 常見。",
+      sizeRange: "整窗闊度 1200–3000mm 較常見。",
     },
     scenes: {
       buildings: ["公屋", "居屋", "舊私樓", "唐樓", "村屋"],
-      rooms: ["客廳", "睡房", "露台落地窗"],
+      rooms: ["露台", "走廊"],
     },
     subTypes: [
-      { name: "兩趟窗", desc: "兩塊扇，左右各一", handle: "月牙鎖/趟窗鎖" },
+      { name: "兩趟窗", desc: "兩塊扇，左右各一", handle: "月牙鎖／趟窗鎖" },
       { name: "三趟窗", desc: "三塊扇，中間固定或可動" },
       { name: "四趟窗", desc: "四塊扇，多用於闊窗台" },
     ],
-    obstacles: ["紗窗軌已佔用", "路軌積塵變形", "重疊位漏計", "窗簾路軌頂頭"],
+    obstacles: [
+      "窗框表面變形",
+      "左右兩邊高度差嚴重",
+      "鎖位會被產品摭檔",
+      "窗框重疊位漏計",
+      "窗簾路軌頂頭",
+    ],
     measureKeys: [
       "量框內淨度，要計埋路軌厚度",
       "重疊位（兩扇相疊位）要單獨記低",
