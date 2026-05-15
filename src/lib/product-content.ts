@@ -27,6 +27,27 @@ export interface ProductContent {
   frameTrigger?: string[]; // 鋁通框架介入時機
   pitfalls?: string[]; // 常見伏位
   decisionTree?: DecisionNode[]; // 決策樹／流程圖（多用於蚊網貓網選型）
+  supplierSpec?: SupplierSpec; // 供應商規格資料（DF產品款式專用）
+}
+
+export interface SupplierSpec {
+  brand?: string; // 供應商品牌
+  productName?: string; // 完整產品名稱
+  summary?: string; // 一句話定位
+  applicableWindow?: string; // 適用窗型
+  applicableScenes?: string[]; // 適用場景
+  colors?: string[]; // 顏色／表面處理
+  pricing?: { variant: string; positioning: string; price: string }[]; // 定價
+  valuePoints?: { dimension: string; buyPoint: string; pitch: string }[]; // 價值點（市場部）
+  structureFeatures?: string[]; // 結構特色
+  profileSpec?: { part: string; faceMm: number; thicknessMm: number }[]; // 型材參數
+  sizeLimit?: { max: string; min: string }; // 極限尺寸
+  netMaterials?: string[]; // 適配紗網
+  installVariants?: string[]; // 產品樣式（有門洞 / 無門洞 / 把手類型）
+  measureNotes?: string[]; // 安裝測量注意
+  orderTemplate?: { field: string; value?: string }[]; // 下單模板
+  troubleshooting?: { issue: string; cause: string; fix: string }[]; // 常見異常
+  customizable?: { canModify: boolean; canRecolor: boolean }; // 改制／改色
 }
 
 export interface DecisionNode {
