@@ -1,10 +1,13 @@
 export type ProductCategory = "window" | "door" | "net";
+export type NetSubCategory = "door" | "window";
 
 export interface Product {
   slug: string;
   name: string;
   category: ProductCategory;
   shortDesc: string;
+  /** 只用喺 category === "net" 嘅 DF 產品：分門款 / 窗款 */
+  subCategory?: NetSubCategory;
 }
 
 export const products: Product[] = [
