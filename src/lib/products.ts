@@ -1,10 +1,13 @@
 export type ProductCategory = "window" | "door" | "net";
+export type NetSubCategory = "door" | "window";
 
 export interface Product {
   slug: string;
   name: string;
   category: ProductCategory;
   shortDesc: string;
+  /** 只用喺 category === "net" 嘅 DF 產品：分門款 / 窗款 */
+  subCategory?: NetSubCategory;
 }
 
 export const products: Product[] = [
@@ -61,53 +64,71 @@ export const products: Product[] = [
   },
 
   // ===== DF產品分類（我哋真正落單嘅產品）=====
+  // --- 門款 ---
   {
-    slug: "h2-recoil",
-    name: "H2回捲款",
+    slug: "h2-recoil-door",
+    name: "H2回捲門款",
     category: "net",
-    shortDesc: "回捲式設計，使用後自動收回",
+    subCategory: "door",
+    shortDesc: "回捲式設計，使用後自動收回（門用）",
   },
   {
     slug: "h7-sliding",
     name: "H7趟門款",
     category: "net",
+    subCategory: "door",
     shortDesc: "趟門式設計，左右滑動開合",
-  },
-  {
-    slug: "pocket",
-    name: "口袋款",
-    category: "net",
-    shortDesc: "收納於口袋型框內，外觀簡潔",
-  },
-  {
-    slug: "push",
-    name: "平推款",
-    category: "net",
-    shortDesc: "平推式開合，操作直接",
-  },
-  {
-    slug: "hinged",
-    name: "掩合款",
-    category: "net",
-    shortDesc: "鉸位式開合，類似一般門扇",
-  },
-  {
-    slug: "h2f-clear-grille-recoil",
-    name: "H2F透明窗花回捲款",
-    category: "net",
-    shortDesc: "透明窗花配回捲設計，兼顧防護與外觀",
-  },
-  {
-    slug: "clear-grille",
-    name: "透明窗花",
-    category: "net",
-    shortDesc: "透明防護窗花，唔影響採光與視野",
   },
   {
     slug: "pleated",
     name: "百摺款",
     category: "net",
+    subCategory: "door",
     shortDesc: "百摺式收納，適合大尺寸開口",
+  },
+
+  // --- 窗款 ---
+  {
+    slug: "h2-recoil-window",
+    name: "H2回捲窗款",
+    category: "net",
+    subCategory: "window",
+    shortDesc: "回捲式設計，使用後自動收回（窗用）",
+  },
+  {
+    slug: "hinged",
+    name: "掩合款",
+    category: "net",
+    subCategory: "window",
+    shortDesc: "鉸位式開合，類似一般門扇",
+  },
+  {
+    slug: "push",
+    name: "平推款",
+    category: "net",
+    subCategory: "window",
+    shortDesc: "平推式開合，操作直接",
+  },
+  {
+    slug: "h2f-clear-grille-recoil",
+    name: "H2F透明窗花回捲款",
+    category: "net",
+    subCategory: "window",
+    shortDesc: "透明窗花配回捲設計，兼顧防護與外觀",
+  },
+  {
+    slug: "pocket",
+    name: "口袋款",
+    category: "net",
+    subCategory: "window",
+    shortDesc: "收納於口袋型框內，外觀簡潔",
+  },
+  {
+    slug: "clear-grille",
+    name: "透明窗花",
+    category: "net",
+    subCategory: "window",
+    shortDesc: "透明防護窗花，唔影響採光與視野",
   },
 ];
 
@@ -117,4 +138,8 @@ export function getProduct(slug: string): Product | undefined {
 
 export function getProductsByCategory(category: ProductCategory): Product[] {
   return products.filter((p) => p.category === category);
+}
+
+export function getNetsBySubCategory(sub: NetSubCategory): Product[] {
+  return products.filter((p) => p.category === "net" && p.subCategory === sub);
 }
