@@ -681,6 +681,12 @@ export const productContent: Record<string, ProductContent> = {
   },
 };
 
+// H2 回捲款門 / 窗共用同一份供應商規格內容
+const slugAliases: Record<string, string> = {
+  "h2-recoil-door": "h2-recoil",
+  "h2-recoil-window": "h2-recoil",
+};
+
 export function getProductContent(slug: string): ProductContent | undefined {
-  return productContent[slug];
+  return productContent[slug] ?? productContent[slugAliases[slug] ?? ""];
 }
