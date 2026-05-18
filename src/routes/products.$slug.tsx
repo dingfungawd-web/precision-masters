@@ -3,12 +3,17 @@ import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { PageShell, ContentPlaceholder } from "@/components/page-shell";
 import { getProduct, products, type ProductCategory } from "@/lib/products";
 import { getProductContent, type ProductContent } from "@/lib/product-content";
+import { getSheetContentForSlug } from "@/lib/sheet-content.functions";
 
 export const Route = createFileRoute("/products/$slug")({
-  loader: ({ params }) => {
+  loader: async ({ params }) => {
     const product = getProduct(params.slug);
     if (!product) throw notFound();
-    const content = getProductContent(params.slug);
+    const baseContent = getProductContent(params.slug);
+    const sheetOverride = await getSheetContentForSlug({ data: { slug: params.slug } });
+    const content: ProductContent | undefined = sheetOverride
+      ? { ...(baseContent ?? {}), ...sheetOverride }
+      : baseContent;
     return { product, content };
   },
   head: ({ loaderData }) => ({
