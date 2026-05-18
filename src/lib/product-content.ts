@@ -27,7 +27,42 @@ export interface ProductContent {
   frameTrigger?: string[]; // 鋁通框架介入時機
   pitfalls?: string[]; // 常見伏位
   decisionTree?: DecisionNode[]; // 決策樹／流程圖（多用於蚊網貓網選型）
-  supplierSpec?: SupplierSpec; // 供應商規格資料（DF產品款式專用）
+  supplierSpec?: SupplierSpec; // 供應商規格資料（DF產品款式專用，舊版）
+  sheetSpec?: SheetSpec; // 新版：對應 Google Sheet 14 欄結構
+}
+
+/**
+ * Sheet 14 欄結構（DF產品款式專用）
+ * 對應 Google Sheet：
+ *  1 款式名稱（= product.name，不存）
+ *  2 供應商
+ *  3 安裝場景
+ *  4 功能
+ *  5 框色選擇
+ *  6 網材選擇
+ *  7 產品規格
+ *  8 極限尺寸
+ *  9 款式常見做法
+ * 10 款式特別做法
+ * 11 款式度尺口訣
+ * 12 基本度尺方法
+ * 13 進階度尺方法
+ * 14 錯誤案例庫
+ */
+export interface SheetSpec {
+  supplier?: string;
+  scenes?: string[];
+  functions?: string[];
+  frameColors?: string[];
+  netMaterials?: string[];
+  specs?: string; // 產品規格（文字描述／可含多行）
+  sizeLimit?: { max?: string; min?: string };
+  commonPractices?: string[];
+  specialPractices?: string[];
+  measureMnemonic?: string;
+  basicMeasure?: string[];
+  advancedMeasure?: string[];
+  errorCases?: string[];
 }
 
 export interface SupplierSpec {
