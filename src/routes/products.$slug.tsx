@@ -39,9 +39,9 @@ export const Route = createFileRoute("/products/$slug")({
   component: ProductPage,
 });
 
-const sections = [
+// 鋁窗 / 門類用嘅 sections
+const sceneSections = [
   { id: "intro", title: "產品簡介" },
-  { id: "supplier", title: "供應商規格", netOnly: true },
   { id: "scenes", title: "常見使用場景" },
   { id: "subtypes", title: "窗款細分" },
   { id: "hardware", title: "五金與配件" },
@@ -49,14 +49,27 @@ const sections = [
   { id: "measure", title: "度尺重點" },
   { id: "net", title: "蚊網/貓網配搭" },
   { id: "frame", title: "鋁通框架介入時機" },
-  { id: "decision", title: "決策樹／流程圖", netOnly: true },
-  { id: "mnemonic", title: "口訣口令" },
-  { id: "videos", title: "示範影片" },
   { id: "pitfalls", title: "常見伏位" },
+];
+
+// DF 產品（net）用嘅 sections — 對應 Google Sheet 14 欄
+const netSections = [
+  { id: "overview", title: "款式概覽" },
+  { id: "options", title: "框色 / 網材選擇" },
+  { id: "specs", title: "產品規格" },
+  { id: "practices", title: "常見做法 / 特別做法" },
+  { id: "mnemonic", title: "度尺口訣" },
+  { id: "measure-basic", title: "基本度尺方法" },
+  { id: "measure-advanced", title: "進階度尺方法" },
+  { id: "errors", title: "錯誤案例庫" },
+  { id: "decision", title: "決策樹／流程圖" },
+  { id: "supplier", title: "供應商規格（舊版）" },
 ];
 
 function ProductPage() {
   const { product, content } = Route.useLoaderData();
+  const isNet = product.category === "net";
+  const sections = isNet ? netSections : sceneSections;
 
   return (
     <PageShell title={product.name} description={product.shortDesc}>
@@ -65,64 +78,20 @@ function ProductPage() {
       <div className="mt-6 grid gap-8 lg:grid-cols-[200px_1fr]">
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <nav className="flex flex-row gap-2 overflow-x-auto lg:flex-col lg:gap-1">
-            {sections
-              .filter((s) => !s.netOnly || product.category === "net")
-              .map((s) => (
-                <a
-                  key={s.id}
-                  href={`#${s.id}`}
-                  className="whitespace-nowrap rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-accent hover:text-accent-foreground"
-                >
-                  {s.title}
-                </a>
-              ))}
+            {sections.map((s) => (
+              <a
+                key={s.id}
+                href={`#${s.id}`}
+                className="whitespace-nowrap rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+              >
+                {s.title}
+              </a>
+            ))}
           </nav>
         </aside>
 
         <div className="space-y-10">
-          <Section id="intro" title="產品簡介">
-            <Intro c={content} />
-          </Section>
-          {product.category === "net" ? (
-            <Section id="supplier" title="供應商規格">
-              <SupplierSpecBlock c={content} />
-            </Section>
-          ) : null}
-          <Section id="scenes" title="常見使用場景">
-            <Scenes c={content} />
-          </Section>
-          <Section id="subtypes" title="窗款細分">
-            <SubTypes c={content} />
-          </Section>
-          <Section id="hardware" title="五金與配件">
-            <BulletList items={content?.hardware} note="五金資料稍後填入。" />
-          </Section>
-          <Section id="obstacles" title="現場常見阻礙物">
-            <ObstaclesBlock c={content} />
-          </Section>
-          <Section id="measure" title="度尺重點">
-            <BulletList items={content?.measureKeys} note="度尺重點稍後填入。" />
-          </Section>
-          <Section id="net" title="蚊網/貓網配搭">
-            <BulletList items={content?.netPairing} note="配搭重點稍後填入。" />
-          </Section>
-          <Section id="frame" title="鋁通框架介入時機">
-            <FrameBlock c={content} />
-          </Section>
-          {product.category === "net" ? (
-            <Section id="decision" title="決策樹／流程圖">
-              <DecisionTree c={content} />
-            </Section>
-          ) : null}
-          <Section id="mnemonic" title="口訣口令">
-            <ContentPlaceholder note="口訣稍後一齊諗，現階段留空。" />
-          </Section>
-          <Section id="videos" title="示範影片">
-            <ContentPlaceholder note="樣板架及現場示範影片稍後上載。" />
-          </Section>
-          <Section id="pitfalls" title="常見伏位">
-            <BulletList items={content?.pitfalls} note="伏位案例稍後整理。" />
-          </Section>
+          {isNet ? <NetProductSections c={content} /> : <SceneProductSections c={content} />}
         </div>
       </div>
 
@@ -145,6 +114,178 @@ function ProductPage() {
           ))}
       </div>
     </PageShell>
+  );
+}
+
+function SceneProductSections({ c }: { c?: ProductContent }) {
+  return (
+    <>
+      <Section id="intro" title="產品簡介"><Intro c={c} /></Section>
+      <Section id="scenes" title="常見使用場景"><Scenes c={c} /></Section>
+      <Section id="subtypes" title="窗款細分"><SubTypes c={c} /></Section>
+      <Section id="hardware" title="五金與配件">
+        <BulletList items={c?.hardware} note="五金資料稍後填入。" />
+      </Section>
+      <Section id="obstacles" title="現場常見阻礙物"><ObstaclesBlock c={c} /></Section>
+      <Section id="measure" title="度尺重點">
+        <BulletList items={c?.measureKeys} note="度尺重點稍後填入。" />
+      </Section>
+      <Section id="net" title="蚊網/貓網配搭">
+        <BulletList items={c?.netPairing} note="配搭重點稍後填入。" />
+      </Section>
+      <Section id="frame" title="鋁通框架介入時機"><FrameBlock c={c} /></Section>
+      <Section id="pitfalls" title="常見伏位">
+        <BulletList items={c?.pitfalls} note="伏位案例稍後整理。" />
+      </Section>
+    </>
+  );
+}
+
+function NetProductSections({ c }: { c?: ProductContent }) {
+  const s = c?.sheetSpec;
+  return (
+    <>
+      <Section id="overview" title="款式概覽">
+        <div className="space-y-3 rounded-lg border border-border bg-card p-5 text-sm">
+          {s?.supplier ? <Field label="供應商" value={s.supplier} /> : null}
+          {s?.scenes?.length ? <TagRow label="安裝場景" items={s.scenes} /> : null}
+          {s?.functions?.length ? <TagRow label="功能" items={s.functions} /> : null}
+          {!s?.supplier && !s?.scenes?.length && !s?.functions?.length ? (
+            <ContentPlaceholder note="請喺 Google Sheet 填入：供應商 / 安裝場景 / 功能。" />
+          ) : null}
+        </div>
+      </Section>
+
+      <Section id="options" title="框色 / 網材選擇">
+        <div className="grid gap-3 md:grid-cols-2">
+          <OptionCard title="框色選擇" items={s?.frameColors} />
+          <OptionCard title="網材選擇" items={s?.netMaterials} />
+        </div>
+      </Section>
+
+      <Section id="specs" title="產品規格">
+        <div className="space-y-3">
+          {s?.specs ? (
+            <div className="whitespace-pre-line rounded-lg border border-border bg-card p-5 text-sm">
+              {s.specs}
+            </div>
+          ) : (
+            <ContentPlaceholder note="產品規格稍後填入 sheet。" />
+          )}
+          {s?.sizeLimit && (s.sizeLimit.max || s.sizeLimit.min) ? (
+            <div className="rounded-lg border border-border bg-card p-5 text-sm space-y-2">
+              <h3 className="text-sm font-semibold">極限尺寸</h3>
+              {s.sizeLimit.max ? <Field label="最大" value={s.sizeLimit.max} /> : null}
+              {s.sizeLimit.min ? <Field label="最小" value={s.sizeLimit.min} /> : null}
+            </div>
+          ) : null}
+        </div>
+      </Section>
+
+      <Section id="practices" title="常見做法 / 特別做法">
+        <div className="grid gap-3 md:grid-cols-2">
+          <PracticeCard title="款式常見做法" items={s?.commonPractices} tone="default" />
+          <PracticeCard title="款式特別做法" items={s?.specialPractices} tone="accent" />
+        </div>
+      </Section>
+
+      <Section id="mnemonic" title="度尺口訣">
+        {s?.measureMnemonic ? (
+          <div className="rounded-lg border-2 border-primary bg-primary/5 p-5 text-base font-medium">
+            {s.measureMnemonic}
+          </div>
+        ) : (
+          <ContentPlaceholder note="口訣稍後填入 sheet。" />
+        )}
+      </Section>
+
+      <Section id="measure-basic" title="基本度尺方法">
+        <BulletList items={s?.basicMeasure} note="基本度尺方法稍後填入 sheet。" />
+      </Section>
+
+      <Section id="measure-advanced" title="進階度尺方法">
+        <BulletList items={s?.advancedMeasure} note="進階度尺方法稍後填入 sheet。" />
+      </Section>
+
+      <Section id="errors" title="錯誤案例庫">
+        {s?.errorCases?.length ? (
+          <ul className="space-y-2">
+            {s.errorCases.map((e) => (
+              <li
+                key={e}
+                className="rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm"
+              >
+                <span className="mr-2 font-semibold text-destructive">⚠</span>
+                {e}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <ContentPlaceholder note="錯誤案例稍後整理。" />
+        )}
+      </Section>
+
+      <Section id="decision" title="決策樹／流程圖">
+        <DecisionTree c={c} />
+      </Section>
+
+      <Section id="supplier" title="供應商規格（舊版）">
+        <SupplierSpecBlock c={c} />
+      </Section>
+    </>
+  );
+}
+
+function OptionCard({ title, items }: { title: string; items?: string[] }) {
+  return (
+    <div className="rounded-lg border border-border bg-card p-5 text-sm">
+      <h3 className="mb-2 text-sm font-semibold">{title}</h3>
+      {items?.length ? (
+        <div className="flex flex-wrap gap-1.5">
+          {items.map((it) => (
+            <span key={it} className="rounded bg-muted px-2 py-0.5 text-xs">
+              {it}
+            </span>
+          ))}
+        </div>
+      ) : (
+        <p className="text-xs text-muted-foreground">未填</p>
+      )}
+    </div>
+  );
+}
+
+function PracticeCard({
+  title,
+  items,
+  tone,
+}: {
+  title: string;
+  items?: string[];
+  tone: "default" | "accent";
+}) {
+  return (
+    <div
+      className={
+        tone === "accent"
+          ? "rounded-lg border border-primary/30 bg-primary/5 p-5"
+          : "rounded-lg border border-border bg-card p-5"
+      }
+    >
+      <h3 className="mb-2 text-sm font-semibold">{title}</h3>
+      {items?.length ? (
+        <ul className="space-y-1.5 text-sm">
+          {items.map((it) => (
+            <li key={it} className="flex gap-2">
+              <span className="text-muted-foreground">•</span>
+              <span>{it}</span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="text-xs text-muted-foreground">未填</p>
+      )}
+    </div>
   );
 }
 
